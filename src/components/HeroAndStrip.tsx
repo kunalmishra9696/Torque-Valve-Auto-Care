@@ -55,30 +55,29 @@ export const HeroAndStrip = React.memo(function HeroAndStrip({
 
           {/* Copy Foreground */}
           <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-10 lg:pt-28 lg:pb-28">
-            <div className="max-w-[660px]">
+            <div className="max-w-[760px]">
               <h1
-                className="font-display font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(2.15rem,4.4vw,3.75rem)]"
+                className="font-display font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(2rem,4.2vw,3.65rem)]"
                 style={{ color: 'var(--ink-on-deep)' }}
               >
+                <span className="whitespace-nowrap">Reliable auto repair</span>
+                <br />
                 <span
-                  className="inline-block px-2 -mx-1 rounded-md"
+                  className="inline-block px-2.5 -mx-1 rounded-md whitespace-nowrap"
                   style={{
                     backgroundColor: 'rgba(201, 74, 19, 0.28)',
                     color: '#FFFFFF',
                   }}
                 >
-                  Clear pricing
-                </span>{' '}
-                before
-                <br />
-                we touch your car
+                  done right
+                </span>
               </h1>
 
               <p
                 className="mt-4 lg:mt-5 text-[15px] sm:text-[17px] leading-[1.55] font-medium max-w-[540px]"
                 style={{ color: 'var(--ink-muted-on-deep)' }}
               >
-                Oil changes, brakes, diagnostics and tune-ups with no online payment
+                Oil changes, brakes, diagnostics and routine service for everyday drivers
               </p>
 
               <div className="mt-6 lg:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -97,7 +96,7 @@ export const HeroAndStrip = React.memo(function HeroAndStrip({
                     e.currentTarget.style.backgroundColor = 'var(--accent)';
                   }}
                 >
-                  <span>Build Instant Quote</span>
+                  <span>Book a Service</span>
                   <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                 </MagneticButton>
 
@@ -118,7 +117,7 @@ export const HeroAndStrip = React.memo(function HeroAndStrip({
                   }}
                 >
                   <Tag className="w-4 h-4" aria-hidden="true" />
-                  <span>Claim $25 Off</span>
+                  <span>$25 Off First Visit</span>
                 </button>
               </div>
             </div>

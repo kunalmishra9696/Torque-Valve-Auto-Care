@@ -84,7 +84,7 @@ export const FaqBot = React.memo(function FaqBot({
               className="text-[11px] font-medium truncate"
               style={{ color: 'var(--ink-muted-on-deep)' }}
             >
-              25 tap-only answers · Zero typing
+              Common questions about our shop
             </div>
           </div>
           <button
@@ -140,7 +140,7 @@ export const FaqBot = React.memo(function FaqBot({
                       color: '#FFFFFF',
                     }}
                   >
-                    Build Quote →
+                    Book Service →
                   </button>
                 </div>
               </div>

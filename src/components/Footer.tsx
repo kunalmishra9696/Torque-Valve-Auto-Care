@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ArrowRight, Check, Copy, Mail, Phone, Tag } from 'lucide-react';
+import { Check, Copy, Mail, Phone, Tag } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { BrandLogo, TextSwap, useToast } from '../lib/motion';
 import { OfferClaimForm } from './OfferClaimForm';
@@ -35,11 +35,11 @@ export const Footer = React.memo(function Footer({
 
   return (
     <>
-      {/* Integrated Offer Capture Strip (only on home route) */}
+      {/* First-Visit Offer Strip (only on home route) */}
       {route === 'home' && (
         <section
           id="offer-strip"
-          aria-label="Claim $25 Off First Service"
+          aria-label="First-Visit Offer"
           className="w-full py-14 sm:py-16 scroll-mt-16"
           style={{ backgroundColor: 'var(--bg)' }}
         >
@@ -48,41 +48,26 @@ export const Footer = React.memo(function Footer({
               className="rounded-2xl p-6 sm:p-8 lg:p-10 shadow-hue"
               style={{ backgroundColor: 'var(--surface)' }}
             >
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                <div className="max-w-[600px]">
-                  <div
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] mb-2"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    <Tag className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Welcome Offer</span>
-                  </div>
-                  <h2
-                    className="font-display font-bold text-[24px] sm:text-[32px] leading-[1.12] tracking-[-0.025em]"
-                    style={{ color: 'var(--ink)' }}
-                  >
-                    $25 off your first service ($120+)
-                  </h2>
-                  <p
-                    className="mt-2 text-sm leading-snug"
-                    style={{ color: 'var(--ink-muted)' }}
-                  >
-                    Get your one-time code by email
-                  </p>
-                </div>
-
-                <a
-                  href="/offer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenOffer();
-                  }}
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap shrink-0 link-draw self-start md:self-auto"
-                  style={{ color: 'var(--primary)' }}
+              <div className="mb-6 max-w-[600px]">
+                <div
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] mb-2"
+                  style={{ color: 'var(--accent)' }}
                 >
-                  <span>Open /offer page</span>
-                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                </a>
+                  <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>First-Visit Offer</span>
+                </div>
+                <h2
+                  className="font-display font-bold text-[24px] sm:text-[32px] leading-[1.12] tracking-[-0.025em]"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  $25 off your first service
+                </h2>
+                <p
+                  className="mt-2 text-sm leading-snug"
+                  style={{ color: 'var(--ink-muted)' }}
+                >
+                  Valid on visits of $120 or more — we email your code in seconds
+                </p>
               </div>
 
               <OfferClaimForm campaignSource="Website Offer" compact />
@@ -110,8 +95,7 @@ export const Footer = React.memo(function Footer({
                 className="mt-4 text-sm leading-relaxed max-w-[360px]"
                 style={{ color: 'var(--ink-muted-on-deep)' }}
               >
-                Independent auto repair &amp; maintenance with clear written pricing
-                and photo inspections before work begins
+                Dependable oil changes, brakes, diagnostics and routine care
               </p>
               <p
                 className="mt-3 text-xs font-medium tabular-nums"
@@ -131,6 +115,18 @@ export const Footer = React.memo(function Footer({
               >
                 <li>
                   <a
+                    href="#quote"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('quote');
+                    }}
+                    className="hover:text-white transition-colors link-draw"
+                  >
+                    Book Service
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#services"
                     onClick={(e) => {
                       e.preventDefault();
@@ -143,38 +139,18 @@ export const Footer = React.memo(function Footer({
                 </li>
                 <li>
                   <a
-                    href="#process"
+                    href="#offer-strip"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigateHome('process');
+                      if (route === 'home') {
+                        onNavigateHome('offer-strip');
+                      } else {
+                        onOpenOffer();
+                      }
                     }}
                     className="hover:text-white transition-colors link-draw"
                   >
-                    38-Point Diagnostic
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#quote"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateHome('quote');
-                    }}
-                    className="hover:text-white transition-colors link-draw"
-                  >
-                    Quote Estimator
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/offer"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenOffer();
-                    }}
-                    className="hover:text-white transition-colors link-draw"
-                  >
-                    $25 Welcome Offer
+                    $25 Offer
                   </a>
                 </li>
               </ul>
@@ -182,7 +158,7 @@ export const Footer = React.memo(function Footer({
 
             <div className="md:col-span-4">
               <h3 className="font-display font-semibold text-sm text-white mb-4">
-                Direct Desk (Tap to Copy)
+                Contact the Shop
               </h3>
               <div className="space-y-2.5">
                 <button
@@ -271,7 +247,7 @@ export const Footer = React.memo(function Footer({
             <span>
               © {new Date().getFullYear()} {BUSINESS.name}
             </span>
-            <span>No online payment today</span>
+            <span>Pay at pickup — nothing charged online today</span>
           </div>
         </div>
       </footer>

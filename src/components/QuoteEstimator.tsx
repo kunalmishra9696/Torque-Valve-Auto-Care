@@ -508,17 +508,23 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
               className="text-xs font-semibold tracking-[0.06em] uppercase mb-2.5"
               style={{ color: 'var(--primary)' }}
             >
-              Instant Quote Estimator
+              Book Online
             </p>
             <h2
               className="font-display font-bold text-[28px] sm:text-[38px] leading-[1.1] tracking-[-0.025em]"
               style={{ color: 'var(--ink)' }}
             >
-              Build your estimate before you drive in
+              Estimate your service
             </h2>
+            <p
+              className="mt-2 text-sm sm:text-[15px]"
+              style={{ color: 'var(--ink-muted)' }}
+            >
+              Pick your service and preferred drop-off window
+            </p>
           </div>
 
-          <HoldToResetButton onConfirm={handleResetAll} />
+          <HoldToResetButton onConfirm={handleResetAll} label="Hold to Clear" />
         </div>
 
         {/* Main 2-column grid */}
@@ -859,10 +865,10 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                       className="text-xs font-semibold uppercase tracking-[0.06em]"
                       style={{ color: '#8FD4B6' }}
                     >
-                      Quote request confirmed
+                      Appointment request received
                     </p>
                     <h3 className="font-display font-bold text-[24px] text-white mt-1">
-                      We have your estimate queued.
+                      We have your visit queued
                     </h3>
                     <p
                       className="mt-2 text-sm leading-relaxed"
@@ -872,11 +878,11 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                       <strong className="text-white font-medium">
                         {confirmedOrder.email}
                       </strong>{' '}
-                      to confirm your bay slot for{' '}
+                      to confirm your drop-off for{' '}
                       <strong className="text-white font-medium">
                         {confirmedOrder.preferredWindow}
                       </strong>
-                      . Zero online payment has been charged.
+                      . Pay at pickup — nothing charged online today.
                     </p>
                   </div>
                 </div>
@@ -977,7 +983,7 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                       color: '#FFFFFF',
                     }}
                   >
-                    Build Another Quote
+                    Book Another Service
                   </button>
                 </div>
               </div>
@@ -1022,8 +1028,7 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                   className="text-xs sm:text-sm mb-5"
                   style={{ color: 'var(--ink-muted)' }}
                 >
-                  Send your estimate to the shop desk. We confirm your exact slot by
-                  phone or email.
+                  Pick your service and preferred drop-off window — we will confirm by phone or email
                 </p>
 
                 <div
@@ -1223,7 +1228,7 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                 <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:hidden">
                   <div className="text-xs flex items-center gap-2" style={{ color: 'var(--ink-muted)' }}>
                     <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" />
-                    <span>Zero online payment today. Pay only after pickup.</span>
+                    <span>Pay at pickup — nothing charged online today</span>
                   </div>
                   <MagneticButton
                     type="submit"
@@ -1242,8 +1247,8 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                     )}
                     <span className="relative z-10 inline-flex items-center gap-2">
                       {submitStatus === 'submitting'
-                        ? 'Submitting Quote…'
-                        : `Request Quote · ${formatMoney(finalTotal, couponDiscount > 0)}`}
+                        ? 'Sending Request…'
+                        : `Request Appointment · ${formatMoney(finalTotal, couponDiscount > 0)}`}
                     </span>
                   </MagneticButton>
                 </div>
@@ -1266,7 +1271,7 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                     className="text-xs font-medium"
                     style={{ color: 'var(--primary-soft)' }}
                   >
-                    Live Estimate Summary
+                    Your Service Summary
                   </div>
                   <div className="font-display font-bold text-[19px] text-white mt-0.5">
                     {selectedService.shortName}
@@ -1565,8 +1570,8 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                       )}
                       <span className="relative z-10">
                         {submitStatus === 'submitting'
-                          ? 'Submitting Quote…'
-                          : `Request Quote · ${formatMoney(finalTotal, couponDiscount > 0)}`}
+                          ? 'Sending Request…'
+                          : `Request Appointment · ${formatMoney(finalTotal, couponDiscount > 0)}`}
                       </span>
                     </MagneticButton>
                   </div>
@@ -1581,7 +1586,7 @@ export const QuoteEstimator = React.memo(function QuoteEstimator({
                     style={{ color: 'var(--primary-soft)' }}
                     aria-hidden="true"
                   />
-                  <span>Zero online payment today. Final total confirmed in writing.</span>
+                  <span>Pay at pickup — nothing charged online today</span>
                 </div>
               </div>
             </div>

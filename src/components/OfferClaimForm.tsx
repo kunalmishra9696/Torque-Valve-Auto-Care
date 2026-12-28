@@ -414,7 +414,7 @@ export const OfferClaimForm = React.memo(function OfferClaimForm({
             />
           )}
           <span className="relative z-10">
-            {status === 'submitting' ? 'Sending Offer…' : 'Email My $25 Offer'}
+            {status === 'submitting' ? 'Sending Code…' : 'Email My $25 Code'}
           </span>
         </MagneticButton>
       </div>

@@ -18,7 +18,7 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
 
   return (
     <section
-      aria-label="Claim $25 Off First Service"
+      aria-label="$25 Off First Service"
       className="w-full py-12 sm:py-16 lg:py-20 animate-slide-right"
       style={{ backgroundColor: 'var(--bg)' }}
     >
@@ -30,7 +30,7 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
           style={{ color: 'var(--primary)' }}
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to Quote Estimator</span>
+          <span>Back to Services</span>
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -54,21 +54,21 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
                 <div>
                   <div
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold mb-2.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] mb-2.5"
                     style={{ color: 'var(--primary-soft)' }}
                   >
                     <Tag className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>First-Visit Welcome Offer</span>
+                    <span>First-Visit Offer</span>
                   </div>
                   <h1 className="font-display font-bold text-[28px] sm:text-[34px] leading-[1.08] tracking-[-0.025em] text-white">
-                    $25 off your first service ($120+)
+                    $25 off your first service
                   </h1>
                   <p
                     className="mt-3 text-sm leading-relaxed"
                     style={{ color: 'var(--ink-muted-on-deep)' }}
                   >
-                    Get your one-time code by email and redeem it inside the quote
-                    estimator at {BUSINESS.name}
+                    Valid on visits of $120 or more at {BUSINESS.name} — we email
+                    your code in seconds
                   </p>
                 </div>
 
@@ -93,7 +93,7 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
                       style={{ color: 'var(--primary-soft)' }}
                       aria-hidden="true"
                     />
-                    <span>No card needed today</span>
+                    <span>Pay at pickup — nothing charged online today</span>
                   </div>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
                 className="text-xs font-semibold uppercase tracking-[0.06em] mb-1.5"
                 style={{ color: 'var(--primary)' }}
               >
-                Welcome Offer
+                First-Visit Offer
               </p>
               <h2
                 className="font-display font-bold text-[22px] sm:text-[26px] mb-2"
@@ -121,7 +121,7 @@ export default function OfferPage({ onBackHome }: OfferPageProps) {
                 className="text-sm mb-6 leading-snug"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Get your one-time code by email
+                Valid on visits of $120 or more — we email your code in seconds
               </p>
 
               <OfferClaimForm campaignSource={campaignSource} />

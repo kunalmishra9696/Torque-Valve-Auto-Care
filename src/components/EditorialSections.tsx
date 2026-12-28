@@ -21,42 +21,42 @@ import { Reveal, SmartImage } from '../lib/motion';
 
 const PAIN_POINTS = [
   {
-    title: 'No surprise bills',
-    body: 'See the full price before drop-off',
+    title: 'Honest advice',
+    body: 'Only repairs your car actually needs',
     icon: AlertTriangle,
   },
   {
-    title: 'Plain English',
-    body: 'Photos show what needs fixing and why',
-    icon: FileCheck2,
+    title: 'Same-day service',
+    body: 'Most visits wrap up before evening',
+    icon: Clock,
   },
   {
-    title: 'Fast quotes',
-    body: 'Skip the phone wait and get prices now',
-    icon: Clock,
+    title: 'Photo inspection',
+    body: 'See every check before approving work',
+    icon: FileCheck2,
   },
 ] as const;
 
 const DIAGNOSTIC_STEPS = [
   {
     num: '01',
-    title: 'Check & Scan',
-    body: 'We scan warning lights and measure brakes, tires and fluids',
+    title: 'Drop Off & Inspect',
+    body: 'Full check of brakes, tires, fluids and engine lights',
   },
   {
     num: '02',
-    title: 'Photo Report',
-    body: 'You get real photos showing what is fine and what needs work',
+    title: 'Review Photos',
+    body: 'Clear updates on what is fine and what needs attention',
   },
   {
     num: '03',
-    title: 'Exact Written Price',
-    body: 'One clear total you approve before any work starts',
+    title: 'Approve the Work',
+    body: 'Confirm your written total before repairs begin',
   },
   {
     num: '04',
-    title: 'Test Drive',
-    body: 'We verify smooth stops and no warning lights before pickup',
+    title: 'Drive Home Safe',
+    body: 'Final test drive so everything feels solid',
   },
 ] as const;
 
@@ -116,13 +116,13 @@ export const EditorialSections = React.memo(function EditorialSections({
                   className="text-xs font-semibold tracking-[0.06em] uppercase mb-2"
                   style={{ color: 'var(--primary)' }}
                 >
-                  Why drivers switch
+                  Why drivers stay with us
                 </p>
                 <h2
                   className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.025em]"
                   style={{ color: 'var(--ink)' }}
                 >
-                  Straight answers instead of guesswork
+                  Care you can count on
                 </h2>
               </div>
 
@@ -183,20 +183,20 @@ export const EditorialSections = React.memo(function EditorialSections({
                   className="text-xs font-semibold tracking-[0.06em] uppercase mb-2"
                   style={{ color: 'var(--primary)' }}
                 >
-                  Core Services
+                  Services
                 </p>
                 <h2
                   className="font-display font-bold text-[28px] sm:text-[38px] leading-[1.1] tracking-[-0.025em]"
                   style={{ color: 'var(--ink)' }}
                 >
-                  Four core services priced upfront
+                  Everyday repairs and maintenance
                 </h2>
               </div>
               <p
                 className="text-sm sm:text-[15px] max-w-[320px] leading-snug"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Tap any card to load it in the quote estimator
+                Choose a service below to view pricing and pick your drop-off window
               </p>
             </div>
           </Reveal>
@@ -295,7 +295,7 @@ export const EditorialSections = React.memo(function EditorialSections({
                       color: '#FFFFFF',
                     }}
                   >
-                    <span>Estimate This</span>
+                    <span>Book This</span>
                     <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                   </span>
                 </div>
@@ -419,13 +419,13 @@ export const EditorialSections = React.memo(function EditorialSections({
                         className="text-xs font-medium"
                         style={{ color: 'var(--primary)' }}
                       >
-                        Easy Add-Ons
+                        Preventive Care
                       </div>
                       <div
                         className="font-display font-semibold text-[15px] mt-0.5 truncate"
                         style={{ color: 'var(--ink)' }}
                       >
-                        5 optional extras available
+                        Filters, tires, fluids and A/C checks
                       </div>
                     </div>
                     <button
@@ -434,7 +434,7 @@ export const EditorialSections = React.memo(function EditorialSections({
                       className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap shrink-0 group"
                       style={{ color: 'var(--accent)' }}
                     >
-                      <span>Add-ons</span>
+                      <span>Add to Visit</span>
                       <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                     </button>
                   </div>
@@ -462,13 +462,13 @@ export const EditorialSections = React.memo(function EditorialSections({
                 How every visit runs
               </p>
               <h2 className="font-display font-bold text-[28px] sm:text-[38px] leading-[1.1] tracking-[-0.025em] text-white">
-                The 38-Point RoadReady Diagnostic
+                How every visit works
               </h2>
               <p
                 className="mt-3 text-[15px] sm:text-[16px] leading-snug"
                 style={{ color: 'var(--ink-muted-on-deep)' }}
               >
-                Hover or tap any step to trace your car from drop-off to pickup
+                Four straightforward steps from drop-off to pickup
               </p>
             </div>
           </Reveal>

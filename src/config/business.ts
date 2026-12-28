@@ -60,7 +60,7 @@ export const SERVICES: readonly ServiceOption[] = [
   {
     id: 'diagnostic',
     name: '38-Point Diagnostic & Check Engine Scan',
-    shortName: 'Check Engine Scan',
+    shortName: 'Check Engine',
     price: 119,
     duration: '60 min',
     summary: 'Find out why a warning light is on with clear photos',
